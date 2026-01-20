@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.16)
+project(SDLTest VERSION 0.1 LANGUAGES CXX)
+set(SDL3_DIR "${CMAKE_SOURCE_DIR}/lib/SDL3/cmake")
+find_package(SDL3 REQUIRED)
+add_executable(SDLTest main.cpp)
+target_link_libraries(SDLTest PRIVATE SDL3::SDL3)
+
+add_custom_command(TARGET SDLTest POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    "${CMAKE_SOURCE_DIR}/lib/SDL3/lib/x64/SDL3.dll"
+    $<TARGET_FILE_DIR:SDLTest>
+)
